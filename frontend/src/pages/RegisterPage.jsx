@@ -130,7 +130,7 @@ export default function RegisterPage() {
                   autoComplete="name"
                   value={form.name}
                   onChange={(e) => updateField('name', e.target.value)}
-                  placeholder="Pralav Chauhan"
+                  placeholder="Enter your full name"
                   className={`w-full pl-10 pr-3.5 py-2.5 text-sm rounded-xl border bg-slate-50/50 focus:bg-white focus:outline-none focus:ring-2 transition-all ${
                     fieldErrors.name
                       ? 'border-rose-300 focus:border-rose-500 focus:ring-rose-500/15'
