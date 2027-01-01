@@ -7,20 +7,28 @@ import { notFound, errorHandler } from './middleware/errorMiddleware.js';
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const allowedOrigins = new Set(['https://frontend-one-zeta-54.vercel.app']);
+
+if (process.env.NODE_ENV !== 'production') {
+  const developmentOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
+
+  developmentOrigins.forEach((origin) => allowedOrigins.add(origin));
+}
 
 app.use(
   cors({
     origin(origin, callback) {
-      // Allow non-browser requests (e.g. curl, health checks) or configured origins
-      if (!origin || allowedOrigins.includes(origin)) {
+      // Allow non-browser requests (e.g. curl, health checks) or an allowlisted frontend
+      if (!origin || allowedOrigins.has(origin)) {
         return callback(null, true);
       }
       return callback(new Error(`CORS policy blocked origin: ${origin}`));
     },
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true,
   })
 );
