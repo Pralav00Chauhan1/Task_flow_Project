@@ -4,7 +4,6 @@ import healthRoutes from './routes/healthRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import taskRoutes from './routes/taskRoutes.js';
 import { notFound, errorHandler } from './middleware/errorMiddleware.js';
-//app file of taskflow
 const app = express();
 
 const allowedOrigins = new Set(['https://frontend-one-zeta-54.vercel.app']);
