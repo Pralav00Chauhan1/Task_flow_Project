@@ -1,14 +1,16 @@
-# Changelog
+TASKFLOW CHANGELOG
 
 Notable TaskFlow application and deployment changes are recorded here.
 
-## Unreleased
+UNRELEASED
+----------
 
-### Changed
+Changed:
 
 - Restricted production CORS to the deployed Vercel frontend and explicitly allowed the required API methods and headers.
 
-## Project baseline
+PROJECT BASELINE
+----------------
 
 - Added a MERN task management application with JWT authentication and user-scoped task CRUD.
 - Added dashboard analytics, task search and filters, list/grid views, and a drag-and-drop Kanban board.
